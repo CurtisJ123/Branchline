@@ -1,0 +1,17 @@
+# CMake build trees and generated files
+/build*/
+/out/
+/.agents/
+CMakeUserPresets.json
+
+# Common IDE and compiler artifacts
+/.vs/
+/.vscode/
+/.idea/
+*.suo
+*.user
+*.VC.db
+*.obj
+*.pdb
+*.ilk
+*.exe
