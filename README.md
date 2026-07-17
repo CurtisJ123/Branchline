@@ -34,12 +34,62 @@ example
 
 ## Requirements
 
+Prebuilt releases do not require CMake or a compiler. The following tools are
+only needed when building Branchline from source.
+
 - CMake 3.16 or newer
 - A C++17 compiler:
   - GCC 9 or newer on Linux
   - Clang 9 or newer on Linux, paired with a C++17
     `std::filesystem`-capable libstdc++ or libc++
   - Microsoft Visual C++ from Visual Studio 2019 or newer on Windows
+
+## Download and install
+
+Download the package for your system from the
+[latest GitHub Release](https://github.com/CurtisJ123/Branchline/releases/latest).
+Each release provides:
+
+| System | Recommended download |
+| --- | --- |
+| Windows x64 | `branchline-<version>-windows-x86_64.exe` installer |
+| Windows x64 portable | `branchline-<version>-windows-x86_64.zip` |
+| Linux x64 | `branchline-<version>-linux-x86_64.tar.gz` |
+| Linux ARM64 | `branchline-<version>-linux-aarch64.tar.gz` |
+| macOS Intel | `branchline-<version>-macos-x86_64.tar.gz` |
+| macOS Apple silicon | `branchline-<version>-macos-arm64.tar.gz` |
+
+The Windows installer includes an option to add Branchline to `PATH`. After it
+finishes, open a new terminal and verify the installation:
+
+```powershell
+branchline --version
+```
+
+The installer is not currently code-signed, so Windows may show a Microsoft
+Defender SmartScreen confirmation before it starts.
+
+For a portable Windows installation, extract the ZIP and run
+`bin\branchline.exe`, or place its `bin` directory on `PATH`.
+
+On Linux or macOS, extract the archive and copy the executable to a directory
+on `PATH`:
+
+```bash
+tar -xzf branchline-<version>-<platform>.tar.gz
+mkdir -p "$HOME/.local/bin"
+install -m 755 branchline-<version>-<platform>/bin/branchline \
+  "$HOME/.local/bin/branchline"
+branchline --version
+```
+
+If `$HOME/.local/bin` is not already on `PATH`, add it in your shell profile.
+The macOS binaries are not currently code-signed or notarized, so macOS may ask
+you to approve the downloaded executable in **System Settings > Privacy &
+Security** before it can run.
+
+The `SHA256SUMS` file beside the downloads can be used to verify that a package
+was downloaded intact.
 
 ## Build on Linux
 
@@ -68,8 +118,9 @@ written to `build\Release\branchline.exe`.
 
 ## Installation
 
-CMake installs `branchline` into the platform's normal binary installation
-directory. On Linux, a default system-wide installation is:
+This section describes installation from a source build. CMake installs
+`branchline` into the platform's normal binary installation directory. On
+Linux, a default system-wide installation is:
 
 ```bash
 sudo cmake --install build
@@ -279,6 +330,21 @@ Bug reports and focused pull requests are welcome. Before submitting a change:
 3. Build with compiler warnings enabled and run CTest on a supported platform.
 4. Avoid adding a required dependency unless the portability and maintenance
    tradeoff is clearly justified.
+
+## Making a release
+
+Releases are built and published by GitHub Actions. Update the version in
+`CMakeLists.txt`, commit and push the change, then create and push a matching
+tag:
+
+```bash
+git tag -a v0.2.0 -m "Branchline 0.2.0"
+git push origin v0.2.0
+```
+
+The tag must be `v` followed by the exact CMake project version. The release
+workflow builds and tests all supported packages, creates `SHA256SUMS`, and
+publishes the downloads to GitHub Releases.
 
 ## License
 
